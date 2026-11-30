@@ -94,10 +94,6 @@ header h1{text-shadow:2px 2px 0 #e0147f,-1.5px -1.5px 0 #14b8ee}header::after{co
 #pg .tm{display:flex;align-items:center;gap:8px;font:700 1.15rem Georgia,serif;margin-bottom:6px}
 #pg .dd{font-size:3.2rem;text-align:center}#pg .opt:disabled{opacity:.75}#pg .opt.ok:disabled,#pg .opt.no:disabled{opacity:1}
 #pc{font-size:1.5rem;letter-spacing:.25em;text-transform:uppercase;width:150px;text-align:center}
-#dm{display:none;max-width:460px;margin:0 auto;text-align:center}
-#dd{display:grid;place-items:center;width:140px;height:140px;margin:10px auto;font-size:6rem;border-radius:28px;background:linear-gradient(145deg,#fff3b0,#ffd23f);color:#18271f;box-shadow:0 7px 0 #c9a100,0 18px 26px -10px rgba(0,0,0,.5)}#dd.spin{animation:sp .3s linear infinite}
-#dn{font:700 4rem Georgia,serif;min-height:1.2em}#dgo{width:100%;font:700 1.5rem Georgia,serif;padding:22px;margin:10px 0}
-.nb{padding:8px 14px;font-size:1.3rem}
 </style></head><body><div class="app">
 <header><h1>Serpientes y Escaleras Financieras</h1><p>Liquidez, rentabilidad y análisis de sensibilidad</p></header>
 
@@ -109,14 +105,13 @@ header h1{text-shadow:2px 2px 0 #e0147f,-1.5px -1.5px 0 #14b8ee}header::after{co
 <li>Gana el primer equipo que llegue exacto a la casilla 100.</li></ul>
 <div class="row"><label for="n">Número de equipos (2 a 8)</label><input id="n" type="number" min="2" max="8" value="3" style="width:72px"></div>
 <div id="names"></div>
-<div class="row"><button id="go">Empezar juego</button></div><div class="row"><button class="ghost" id="joinbtn">🎲 Abrir solo el dado (para teléfonos)</button></div><p class="exp" style="margin:0">Con teléfonos: cada equipo abre este mismo enlace y toca ese botón. Durante la partida activas “Los equipos tiran su dado en el teléfono” y marcas el número que salió.</p>
-</section>
+<div class="row"><button id="go">Empezar juego</button></div></section>
 
-<section id="dm" class="card"><h2>🎲 Dado del equipo</h2><p class="exp">Toca el dado y dile al profesor o a la profesora qué número salió.</p><div id="dd" aria-live="polite">🎲</div><div id="dn"></div><button id="dgo">Tirar dado</button><div id="dh" class="exp"></div><button class="ghost" id="dback">Volver</button></section><section id="game">
+<section id="game">
 <div id="bw"><div id="board"></div><svg id="svg" viewBox="0 0 100 100"></svg><div id="tks"></div></div>
 <div id="panel">
 <div class="card"><div id="turn"></div><div id="die" aria-live="polite">🎲</div>
-<div class="row"><button id="roll" style="flex:1">Tirar dado</button></div><label class="row" style="font-size:.95rem"><input type="checkbox" id="mm" style="width:20px;height:20px;padding:0"> Los equipos tiran su dado en el teléfono</label><div id="nums" class="row" style="display:none;flex-wrap:wrap"></div><div id="msg" aria-live="polite"></div></div>
+<div class="row"><button id="roll" style="flex:1">Tirar dado</button></div><div id="msg" aria-live="polite"></div></div>
 <div class="card"><h2 style="font-size:1.05rem;margin-bottom:4px">Marcador</h2><div id="sb"></div>
 <div class="row"><button class="ghost" id="again">Nueva partida</button></div></div>
 </div></section>
@@ -157,11 +152,11 @@ for(let k=2;k<L;k+=3.2)s+=`<line x1="${a+ux*k+px}" y1="${b+uy*k+py}" x2="${a+ux*
 else{const px=-uy*L*.18,py=ux*L*.18;s+=`<path d="M${a} ${b}C${a+(c-a)/3+px} ${b+(d-b)/3+py} ${a+2*(c-a)/3-px} ${b+2*(d-b)/3-py} ${c} ${d}" fill="none" stroke="var(--snk)" stroke-width="2.4" stroke-linecap="round"/><path d="M${a} ${b}C${a+(c-a)/3+px} ${b+(d-b)/3+py} ${a+2*(c-a)/3-px} ${b+2*(d-b)/3-py} ${c} ${d}" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".8" stroke-dasharray="1.2 2.2" stroke-linecap="round"/><circle cx="${a}" cy="${b}" r="2.8" fill="var(--snk)"/><circle cx="${a-1}" cy="${b-.8}" r=".85" fill="#fff"/><circle cx="${a+1}" cy="${b-.8}" r=".85" fill="#fff"/><circle cx="${a-1}" cy="${b-.8}" r=".4" fill="#111"/><circle cx="${a+1}" cy="${b-.8}" r=".4" fill="#111"/>`}});
 $('svg').innerHTML=s;
 const K=$('tks');K.textContent='';T.forEach((t,i)=>{const e=document.createElement('div');e.className='tk';e.style.background=COL[i];t.el=e;K.append(e)})}
-function place(){T.forEach((t,i)=>{const[x,y]=xy(Math.max(t.pos,1));t.el.style.left=x+((i%3)-1)*2.6+'%';t.el.style.top=y+(Math.floor(i/3)-.5)*2.8+'%';t.el.classList.toggle('on',i===cur)});panel();ns()}
+function place(){T.forEach((t,i)=>{const[x,y]=xy(Math.max(t.pos,1));t.el.style.left=x+((i%3)-1)*2.6+'%';t.el.style.top=y+(Math.floor(i/3)-.5)*2.8+'%';t.el.classList.toggle('on',i===cur)});panel()}
 function panel(){const t=T[cur];$('turn').parentNode.style.setProperty('--tc',COL[cur]);$('turn').textContent='';const d=document.createElement('span');d.className='dot';d.style.background=COL[cur];$('turn').append(d,'Turno: '+t.name);
 const sb=$('sb');sb.textContent='';T.forEach((x,i)=>{const r=document.createElement('div');r.className='sc'+(i===cur?' me':'');const p=document.createElement('span');p.className='dot';p.style.background=COL[i];const nm=document.createElement('span');nm.textContent=x.name;const sm=document.createElement('small');sm.textContent='Casilla '+Math.max(x.pos,1)+' · ✔ '+x.ok+' ✘ '+x.bad;r.append(p,nm,sm);sb.append(r)})}
 function say(m){$('msg').textContent=m;sync()}
-function start(){const ins=[...document.querySelectorAll('.nm input')];T=ins.map((e,i)=>({name:e.value.trim()||'Equipo '+(i+1),pos:0,ok:0,bad:0}));cur=0;busy=false;$('setup').style.display='none';$('game').style.display='grid';$('die').textContent='🎲';build();place();$('roll').disabled=false;QS=null;WIN=null;say('¡Que empiece el equipo '+T[0].name+'!');ns()}
+function start(){const ins=[...document.querySelectorAll('.nm input')];T=ins.map((e,i)=>({name:e.value.trim()||'Equipo '+(i+1),pos:0,ok:0,bad:0}));cur=0;busy=false;$('setup').style.display='none';$('game').style.display='grid';$('die').textContent='🎲';build();place();$('roll').disabled=false;QS=null;WIN=null;say('¡Que empiece el equipo '+T[0].name+'!')}
 $('go').onclick=start;
 $('again').onclick=()=>{$('game').style.display='none';$('setup').style.display='block';close()};
 function walk(t,to,cb){const dir=to>t.pos?1:-1;(function s(){if(t.pos===to)return cb();t.pos+=dir;place();setTimeout(s,130)})()}
@@ -189,16 +184,4 @@ const r=[...T].sort((a,b)=>b.ok-a.ok);p.textContent='Más respuestas correctas: 
 const b=document.createElement('button');b.textContent='Jugar otra vez';b.onclick=()=>{close();$('again').onclick()};md.append(h,p,b);show();$('roll').disabled=true}
 function confetti(){for(let i=0;i<48;i++){const e=document.createElement('i');e.className='cf';e.style.cssText='left:'+Math.random()*100+'%;background:'+COL[i%8]+';animation-delay:'+Math.random()*.8+'s;animation-duration:'+(2.2+Math.random()*1.8)+'s';document.body.append(e);setTimeout(()=>e.remove(),4800)}}
 function sync(){}
-function ns(){const o=$('mm').checked;$('roll').style.display=o?'none':'';$('nums').style.display=o?'flex':'none';[...$('nums').querySelectorAll('button')].forEach(b=>b.disabled=busy||!T.length)}
-function manual(d){if(busy||!T.length)return;busy=true;$('roll').disabled=true;ns();$('die').textContent='⚀⚁⚂⚃⚄⚅'[d-1];go(d)}
-(function(){const n=$('nums'),l=document.createElement('span');l.textContent='¿Qué número sacó?';l.style.cssText='width:100%;color:var(--mut)';n.append(l);for(let d=1;d<=6;d++){const b=document.createElement('button');b.className='nb';b.textContent=d;b.onclick=()=>manual(d);n.append(b)}})();
-$('mm').onchange=ns;
-let LAST=[],LK=false;
-function openDice(){$('setup').style.display='none';$('game').style.display='none';$('dm').style.display='block'}
-$('joinbtn').onclick=openDice;
-$('dback').onclick=()=>{$('dm').style.display='none';$('setup').style.display='block'};
-$('dgo').onclick=()=>{if(LK)return;LK=true;$('dgo').disabled=true;const F='⚀⚁⚂⚃⚄⚅';let k=0;$('dd').classList.add('spin');
-const iv=setInterval(()=>{$('dd').textContent=F[Math.floor(Math.random()*6)];if(++k>9){clearInterval(iv);$('dd').classList.remove('spin');const d=1+Math.floor(Math.random()*6);$('dd').textContent=F[d-1];$('dn').textContent=d;LAST.unshift(d);$('dh').textContent='Tiradas anteriores: '+(LAST.slice(1,6).join(', ')||'ninguna');setTimeout(()=>{LK=false;$('dgo').disabled=false},2500)}},80)};
-if(location.hash==='#dado')openDice();
-addEventListener('hashchange',()=>{if(location.hash==='#dado')openDice()});
 </script></body></html>
